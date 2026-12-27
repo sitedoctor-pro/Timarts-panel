@@ -23,7 +23,7 @@ async function api(path,{method='GET',body,token,headers={},keepalive=false}={})
 function parseJwt(token){try{const p=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p.padEnd(Math.ceil(p.length/4)*4,'=')))))}catch{return {}}}
 function loadSession(){try{let raw=sessionStorage.getItem(SESSION_KEY);if(!raw&&sessionStorage.getItem(LEGACY_SESSION_KEY)){raw=sessionStorage.getItem(LEGACY_SESSION_KEY);sessionStorage.setItem(SESSION_KEY,raw);sessionStorage.removeItem(LEGACY_SESSION_KEY)}return JSON.parse(raw||'null')}catch{return null}}
 function saveSession(s){if(s)sessionStorage.setItem(SESSION_KEY,JSON.stringify(s));else{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(LEGACY_SESSION_KEY)}}
-function roleFromSession(s){const claims=parseJwt(s?.access_token||'');const email=String(s?.user?.email||claims.email||'').toLowerCase();return email==='mbarek@art.com'&&s?.user?.app_metadata?.role==='admin'?'admin':''}
+function roleFromSession(s){const claims=parseJwt(s?.access_token||'');const role=s?.user?.app_metadata?.role||claims?.app_metadata?.role||'';return role==='admin'?'admin':''}
 async function refreshSession(s){
   if(!s?.refresh_token)return null;
   try{const {data}=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}});saveSession(data);return data}catch{saveSession(null);return null}
