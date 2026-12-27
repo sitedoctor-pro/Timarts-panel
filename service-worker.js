@@ -1,4 +1,4 @@
-const CACHE = 'timarts-admin-v2026-12-27-r6';
+const CACHE = 'timarts-admin-v2026-12-27-r7';
 const SHELL = [
   './',
   './index.html',

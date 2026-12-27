@@ -531,18 +531,17 @@
         throw new Error('L’image principale est obligatoire.');
       }
 
-      if (existingId) {
-        await db.adminRest(`products?id=eq.${encodeURIComponent(id)}`, {
-          method: 'PATCH',
-          body: payload,
-          headers: { Prefer: 'return=minimal' }
-        });
-      } else {
-        await db.adminRest('products', {
-          method: 'POST',
-          body: { id, ...payload },
-          headers: { Prefer: 'return=minimal' }
-        });
+      const saved = await db.adminRest(
+        existingId ? `products?id=eq.${encodeURIComponent(id)}` : 'products',
+        {
+          method: existingId ? 'PATCH' : 'POST',
+          body: existingId ? payload : { id, ...payload },
+          headers: { Prefer: 'return=representation' }
+        }
+      );
+      const productId = Array.isArray(saved) ? saved[0]?.id : saved?.id;
+      if (!productId) {
+        throw new Error('Œuvre non enregistrée (supprimée ou accès refusé). Cliquez sur « Réinitialiser » puis réessayez.');
       }
 
       // Delete removed secondary images from DB & Storage
@@ -573,7 +572,7 @@
           await db.adminRest('product_images', {
             method: 'POST',
             body: {
-              product_id: id,
+              product_id: productId,
               storage_path: u.path,
               image_url: u.url,
               sort_order: i + 1,
@@ -623,6 +622,7 @@
           await db.storageRemove((window.MB_ART_SUPABASE || {}).storageBucket || 'product-images', paths);
         } catch {}
       }
+      if ($('#productForm')?.elements.id.value === id) resetProduct();
       notify('Œuvre supprimée.');
       if (window.MicroUI?.collapseRow && cardEl) {
         window.MicroUI.collapseRow(cardEl, () => loadProducts());
