@@ -248,7 +248,7 @@
       { label: 'Newsletter · Abonnés', hint: 'Page', icon: 'newspaper', run: () => (location.href = 'newsletter.html') },
       { label: 'Messages · Boîte de réception', hint: 'Page', icon: 'mail', run: () => (location.href = 'messages.html') },
       { label: 'Basculer le thème clair / sombre', hint: 'Action', icon: 'moon', run: () => applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark') },
-      { label: 'Ouvrir le site public timarts.com', hint: 'Lien', icon: 'external-link', run: () => window.open('../website/index.html', '_blank', 'noopener') }
+      { label: 'Ouvrir le site public timarts.com', hint: 'Lien', icon: 'external-link', run: () => window.open('../website/index.html', '_blank', 'noopener,noreferrer') }
     ];
 
     function ensureCmd() {
@@ -985,7 +985,7 @@
       const digits = String(o.phone || '').replace(/\D/g, '').replace(/^0/, '212');
       if (channel === 'whatsapp') {
         const text = `Bonjour ${o.customer_name || ''}, nous confirmons votre commande timarts ${o.order_number || ''}.`;
-        window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
         toast('Commande confirmée · WhatsApp ouvert.');
       } else {
         location.href = `tel:${String(o.phone || '').replace(/\s/g, '')}`;
@@ -1041,6 +1041,13 @@
     }
   }
 
+  function csvSafeCell(v) {
+    const raw = String(v ?? '').replace(/\r?\n/g, ' ');
+    // Neutralize Excel/Sheets formula injection (=, +, -, @, tab)
+    const safe = /^[=+\-@\t\r]/.test(raw) ? "'" + raw : raw;
+    return '"' + safe.replace(/"/g, '""') + '"';
+  }
+
   function exportCSV() {
     const rows = filteredOrders();
     const head = ['Commande', 'Date', 'Client', 'Téléphone', 'Ville', 'Adresse', 'Œuvres', 'Total MAD', 'Statut'];
@@ -1058,7 +1065,7 @@
         statusLabel(o.status)
       ])
     ]
-      .map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(','))
+      .map((r) => r.map(csvSafeCell).join(','))
       .join('\n');
 
     const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });

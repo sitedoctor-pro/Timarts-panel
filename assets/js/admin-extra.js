@@ -26,8 +26,14 @@
       .replace(/^-+|-+$/g, '')
       .slice(-80) || 'file';
 
+  function csvSafeCell(v) {
+    const raw = String(v ?? '').replace(/\r?\n/g, ' ');
+    const safe = /^[=+\-@\t\r]/.test(raw) ? "'" + raw : raw;
+    return '"' + safe.replace(/"/g, '""') + '"';
+  }
+
   function csvDownload(rows, name) {
-    const csv = rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+    const csv = rows.map((r) => r.map(csvSafeCell).join(',')).join('\n');
     const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -338,6 +344,13 @@
     switchLangTab('fr');
   }
 
+  function safeAdminImg(url) {
+    const s = String(url || '').trim();
+    if (!s) return 'assets/brand/mark-transparent.png';
+    if (/^(?:https?:\/\/|blob:|data:image\/(?:png|jpeg|webp|avif|gif|svg\+xml)[;,]|(?:\.?\/)?[a-z0-9_./-]+$)/i.test(s)) return s;
+    return 'assets/brand/mark-transparent.png';
+  }
+
   function productCard(p) {
     const avail = resolveAvailability(p);
     const meta = AVAIL_META[avail] || AVAIL_META.unavailable;
@@ -348,7 +361,7 @@
     const idAttr = esc(p.id);
     return `
       <div class="product-admin-card" data-product-card="${idAttr}">
-        <img class="product-admin-thumb" src="${esc(p.main_image_url || 'assets/brand/mark-transparent.png')}" alt="">
+        <img class="product-admin-thumb" src="${esc(safeAdminImg(p.main_image_url))}" alt="">
         <div>
           <strong>${esc(p.name_fr)}</strong>
           <div class="table-sub">${esc(subParts)}</div>

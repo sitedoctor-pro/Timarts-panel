@@ -1,0 +1,10 @@
+# HTTP Security Headers for timarts Admin Dashboard (Cloudflare Pages / Netlify)
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://oikhwkjjtvwukuabjbki.supabase.co https://cdn.simpleicons.org; connect-src 'self' https://oikhwkjjtvwukuabjbki.supabase.co wss://oikhwkjjtvwukuabjbki.supabase.co; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests

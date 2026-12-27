@@ -1,4 +1,4 @@
-const CACHE = 'timarts-admin-v2026-12-27-r3';
+const CACHE = 'timarts-admin-v2026-12-27-r5';
 const SHELL = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const SHELL = [
   './manifest.webmanifest',
   './assets/css/dashboard.css',
   './assets/css/motion-ui.css',
+  './assets/js/theme-init.js',
   './assets/js/supabase-config.js',
   './assets/js/supabase-client.js',
   './assets/js/micro-interactions.js',
@@ -93,8 +94,21 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin) {
+    const isCode = /\.(?:js|css|html|webmanifest)$/i.test(url.pathname);
     event.respondWith(
       (async () => {
+        if (isCode) {
+          try {
+            const fresh = await fetch(req);
+            if (fresh && fresh.ok) {
+              const cache = await caches.open(CACHE);
+              cache.put(req, fresh.clone()).catch(() => {});
+            }
+            return fresh;
+          } catch {
+            return (await caches.match(req)) || (await caches.match('./offline.html'));
+          }
+        }
         const cached = await caches.match(req);
         const network = fetch(req)
           .then(async (res) => {

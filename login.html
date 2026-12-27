@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans+Arabic:wght@700&family=Noto+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/dashboard.css">
   <link rel="stylesheet" href="assets/css/motion-ui.css">
-  <script>try{if(localStorage.getItem('timarts_admin_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch{}</script>
-  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/theme-init.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous"></script>
   <script defer src="assets/js/supabase-config.js"></script>
   <script defer src="assets/js/supabase-client.js"></script>
   <script defer src="assets/js/micro-interactions.js"></script>
@@ -60,24 +60,5 @@
       </button>
     </section>
   </main>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      try { window.lucide?.createIcons({ attrs: { 'stroke-width': 1.75 } }); } catch {}
-      const syncThemeIcon = () => {
-        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const btn = document.querySelector('[data-theme-toggle]');
-        if (!btn) return;
-        btn.innerHTML = `<i data-lucide="${dark ? 'sun' : 'moon'}" aria-hidden="true"></i>`;
-        try { window.lucide?.createIcons({ attrs: { 'stroke-width': 1.75 } }); } catch {}
-      };
-      syncThemeIcon();
-      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (dark) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('timarts_admin_theme', 'light'); }
-        else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('timarts_admin_theme', 'dark'); }
-        syncThemeIcon();
-      });
-    });
-  </script>
 </body>
 </html>
