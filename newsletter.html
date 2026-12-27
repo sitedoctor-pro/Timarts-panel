@@ -1,7 +1,121 @@
 <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1F2A56">
+  <meta name="robots" content="noindex,nofollow">
+  <title>timarts Admin · Newsletter</title>
+  <link rel="icon" href="assets/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicons/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="timarts">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans+Arabic:wght@700&family=Noto+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/motion-ui.css">
+  <script>try{if(localStorage.getItem('timarts_admin_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch{}</script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="assets/js/supabase-config.js"></script>
+  <script defer src="assets/js/supabase-client.js"></script>
+  <script defer src="assets/js/micro-interactions.js"></script>
+  <script defer src="assets/js/auth.js"></script>
+  <script defer src="assets/js/dashboard.js"></script>
+  <script defer src="assets/js/admin-extra.js"></script>
+  <script defer src="assets/js/pwa.js"></script>
+</head>
+<body class="auth-guard" data-page="newsletter">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a class="admin-brand" href="index.html">
+          <img class="admin-brand-logo logo-light-only" src="assets/brand/mark-transparent.png" width="32" height="32" alt="">
+          <img class="admin-brand-logo logo-dark-only" src="assets/brand/mark-on-dark.png" width="32" height="32" alt="">
+          <span>timarts</span>
+        </a>
+        <button class="sidebar-collapse-btn" type="button" data-sidebar-collapse aria-label="Réduire le menu"><i data-lucide="panel-left-close" aria-hidden="true"></i></button>
+      </div>
+      <nav class="nav-wrap" aria-label="Navigation principale">
+        <div class="nav-label">Pilotage</div>
+        <a class="side-link" href="index.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span class="side-link-text">Analytics</span></a>
+        <a class="side-link" href="orders.html"><i data-lucide="shopping-bag" aria-hidden="true"></i><span class="side-link-text">Commandes</span><span class="nav-badge" data-nav-badge="orders">0</span></a>
+        <a class="side-link" href="products.html"><i data-lucide="palette" aria-hidden="true"></i><span class="side-link-text">Œuvres</span></a>
+        <a class="side-link" href="coupons.html"><i data-lucide="ticket" aria-hidden="true"></i><span class="side-link-text">Coupons</span></a>
+        <a class="side-link" href="reviews.html"><i data-lucide="star" aria-hidden="true"></i><span class="side-link-text">Avis</span><span class="nav-badge" data-nav-badge="reviews">0</span></a>
+        <a class="side-link active" href="newsletter.html" aria-current="page"><i data-lucide="newspaper" aria-hidden="true"></i><span class="side-link-text">Newsletter</span><span class="nav-badge" data-nav-badge="newsletter">0</span></a>
+        <a class="side-link" href="messages.html"><i data-lucide="mail" aria-hidden="true"></i><span class="side-link-text">Messages</span><span class="nav-badge" data-nav-badge="messages">0</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="admin-card"><div class="avatar" aria-hidden="true">M</div><div class="admin-meta"><strong>timarts Admin</strong><span data-admin-email>Connexion sécurisée</span></div></div>
+        <button class="pwa-install-btn" type="button" data-pwa-install hidden><i data-lucide="download" aria-hidden="true"></i><span class="sidebar-foot-label">Installer</span></button>
+        <button class="logout-btn" type="button" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span class="sidebar-foot-label">Déconnexion</span></button>
+      </div>
+    </aside>
+    <div class="menu-scrim" aria-hidden="true"></div>
 
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#211D19" name="theme-color"/><meta content="noindex,nofollow" name="robots"/><title>MB.ART Admin — Newsletter</title><link href="assets/favicons/favicon.ico" rel="icon"/><link href="assets/pwa/apple-touch-icon.png" rel="apple-touch-icon"/><link href="manifest.webmanifest" rel="manifest"/><meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="MB.ART" name="apple-mobile-web-app-title"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="assets/css/dashboard.css" rel="stylesheet"/><script defer="" src="assets/js/supabase-config.js"></script><script defer="" src="assets/js/supabase-client.js"></script><script defer="" src="assets/js/auth.js"></script><script defer="" src="assets/js/dashboard.js"></script><script defer="" src="assets/js/admin-extra.js"></script><script defer="" src="assets/js/pwa.js"></script></head>
-<body class="auth-guard" data-page="newsletter"><div class="app-shell">
-<aside class="sidebar" id="sidebar"><div class="sidebar-head"><a class="admin-brand" href="index.html"><span class="admin-brand-mark">M</span><span>MB.ART</span></a></div><nav aria-label="Navigation principale" class="nav-wrap"><div class="nav-label">Pilotage</div><a class="side-link" href="index.html"><img alt="" class="icon" src="assets/icons/dashboard.svg"/>Analytics</a><a class="side-link" href="orders.html"><img alt="" class="icon" src="assets/icons/orders.svg"/>Commandes<span class="nav-badge" data-nav-badge="orders">0</span></a><a class="side-link" href="products.html"><img alt="" class="icon" src="assets/icons/product.svg"/>Produits</a><a class="side-link" href="coupons.html"><img alt="" class="icon" src="assets/icons/coupon.svg"/>Coupons</a><a class="side-link" href="reviews.html"><img alt="" class="icon" src="assets/icons/reviews.svg"/>Avis<span class="nav-badge" data-nav-badge="reviews">0</span></a><a class="side-link active" href="newsletter.html"><img alt="" class="icon" src="assets/icons/newsletter.svg"/>Newsletter<span class="nav-badge" data-nav-badge="newsletter">0</span></a><a class="side-link" href="messages.html"><img alt="" class="icon" src="assets/icons/mail.svg"/>Messages<span class="nav-badge" data-nav-badge="messages">0</span></a></nav><div class="sidebar-foot"><div class="admin-card"><div class="avatar">M</div><div class="admin-meta"><strong>MB.ART Admin</strong><span data-admin-email="">Connexion sécurisée</span></div></div><button class="pwa-install-btn" data-pwa-install="" hidden="" type="button"><img alt="" class="icon" src="assets/icons/install.svg"/>Installer l’application</button><button class="logout-btn" data-logout="" type="button">Se déconnecter</button></div></aside><div aria-hidden="true" class="menu-scrim"></div>
-<main class="main"><header class="topbar"><button aria-expanded="false" aria-label="Ouvrir le menu" class="mobile-toggle"><img alt="" class="icon" src="assets/icons/menu.svg"/></button><div class="topbar-title"><strong>Audience</strong><span>Abonnés à la newsletter</span></div><div class="topbar-actions"><button aria-label="État de la synchronisation en temps réel" class="realtime-chip" data-state="connecting" id="realtimeStatus" type="button"><span aria-hidden="true" class="realtime-dot"></span><span data-realtime-label="">Connexion live…</span><span class="sr-only" data-last-sync=""></span></button><a aria-label="Ouvrir le site public" class="site-shortcut" href="../website/index.html" rel="noopener" target="_blank"><img alt="" class="icon" src="assets/icons/external-link.svg"/><span>Voir le site</span></a><button aria-label="Notifications" class="icon-btn notif-btn"><img alt="" class="icon" src="assets/icons/bell.svg"/><span class="notif-dot"></span></button></div></header>
-<div class="content"><section class="page-head"><div><div class="page-eyebrow">Audience / Newsletter</div><h1>Abonnés newsletter</h1><p>Liste live des inscriptions provenant des formulaires du site.</p></div><div class="head-actions"><button class="btn btn-secondary" id="exportSubscribers" type="button"><img alt="" class="icon" src="assets/icons/export.svg"/>Exporter CSV</button></div></section><div class="toolbar"><label class="search-box"><img alt="" class="icon" src="assets/icons/search.svg"/><input id="subscriberSearch" placeholder="E-mail…" type="search"/></label><select class="select" id="subscriberFilter"><option value="all">Tous</option><option value="subscribed">Abonnés</option><option value="unsubscribed">Désabonnés</option></select></div><section class="panel"><div class="table-shell subscriber-table-wrap"><table class="data-table mobile-card-table"><thead><tr><th>E-mail</th><th>Langue</th><th>Source</th><th>Statut</th><th>Date</th><th></th></tr></thead><tbody id="subscriberBody"></tbody></table></div></section></div></main></div></body></html>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+          <div class="topbar-title"><strong>Audience</strong><span>Abonnés au carnet d’atelier</span></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="cmd-trigger" type="button" data-cmd-open aria-label="Recherche rapide"><i data-lucide="search" aria-hidden="true"></i><span>Rechercher…</span><kbd>Ctrl K</kbd></button>
+          <span class="conn-lost-banner" id="realtimeStatus" hidden role="status" aria-live="polite"><i data-lucide="wifi-off" aria-hidden="true"></i><span data-realtime-label>Connexion perdue</span><span class="sr-only" data-last-sync></span></span>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Basculer le thème sombre"><i data-lucide="moon" aria-hidden="true"></i></button>
+          <a class="site-shortcut" href="../website/index.html" target="_blank" rel="noopener" aria-label="Ouvrir le site public"><i data-lucide="external-link" aria-hidden="true"></i><span>Site</span></a>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-head">
+          <div>
+            <h1>Abonnés newsletter</h1>
+            <p>Inscriptions collectées depuis le site public, exportables en CSV.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-secondary" id="exportSubscribers" type="button"><i data-lucide="download" aria-hidden="true"></i><span>Exporter CSV</span></button>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input id="subscriberSearch" type="search" placeholder="E-mail…">
+          </label>
+          <select class="select" id="subscriberFilter" aria-label="Filtrer par statut">
+            <option value="all">Tous</option>
+            <option value="subscribed">Abonnés</option>
+            <option value="unsubscribed">Désabonnés</option>
+          </select>
+        </div>
+
+        <section class="panel">
+          <div class="table-shell">
+            <table class="data-table mobile-card-table">
+              <thead><tr><th>E-mail</th><th>Langue</th><th>Source</th><th>Statut</th><th>Date</th><th></th></tr></thead>
+              <tbody id="subscriberBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination-bar" id="subscriberPagination"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigation rapide mobile">
+    <a class="bottom-nav-link" href="index.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Stats</span></a>
+    <a class="bottom-nav-link" href="orders.html"><i data-lucide="shopping-bag" aria-hidden="true"></i><span>Commandes</span></a>
+    <a class="bottom-nav-link" href="products.html"><i data-lucide="palette" aria-hidden="true"></i><span>Œuvres</span></a>
+    <a class="bottom-nav-link" href="messages.html"><i data-lucide="mail" aria-hidden="true"></i><span>Messages</span></a>
+    <button class="bottom-nav-link active" type="button" data-open-mobile-menu><i data-lucide="menu" aria-hidden="true"></i><span>Plus</span></button>
+  </nav>
+</body>
+</html>

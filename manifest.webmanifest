@@ -1,20 +1,95 @@
 {
-  "name": "MB.ART",
-  "short_name": "MB.ART",
+  "id": "./",
+  "name": "timarts Admin",
+  "short_name": "timarts",
+  "description": "Tableau de bord timarts : analytics, commandes, œuvres, coupons, avis, newsletter et messages.",
+  "lang": "fr",
+  "dir": "ltr",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#F8F5EF",
-  "theme_color": "#F8F5EF",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#F7F3EC",
+  "theme_color": "#1F2A56",
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "./assets/icons/icon-192.png",
+      "src": "assets/pwa/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./assets/icons/icon-512.png",
+      "src": "assets/pwa/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/pwa/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Analytics",
+      "short_name": "Analytics",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "assets/pwa/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Commandes",
+      "short_name": "Commandes",
+      "url": "./orders.html",
+      "icons": [
+        {
+          "src": "assets/pwa/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Œuvres",
+      "short_name": "Œuvres",
+      "url": "./products.html",
+      "icons": [
+        {
+          "src": "assets/pwa/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Avis",
+      "short_name": "Avis",
+      "url": "./reviews.html",
+      "icons": [
+        {
+          "src": "assets/pwa/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

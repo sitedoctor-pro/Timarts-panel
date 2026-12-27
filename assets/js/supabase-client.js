@@ -3,7 +3,7 @@
 const CFG=window.MB_ART_SUPABASE||{};
 const URL=CFG.url||'';
 const KEY=CFG.anonKey||'';
-const SESSION_KEY='mbart_admin_session_v1';
+const SESSION_KEY='timarts_admin_session_v1',LEGACY_SESSION_KEY='mbart_admin_session_v1';
 const jsonHeaders=()=>({'apikey':KEY,'Content-Type':'application/json','Accept':'application/json'});
 const readJson=async r=>{const t=await r.text();if(!t)return null;try{return JSON.parse(t)}catch{return t}};
 async function api(path,{method='GET',body,token,headers={},keepalive=false}={}){
@@ -21,8 +21,8 @@ async function api(path,{method='GET',body,token,headers={},keepalive=false}={})
   return {data,response:r};
 }
 function parseJwt(token){try{const p=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p.padEnd(Math.ceil(p.length/4)*4,'=')))))}catch{return {}}}
-function loadSession(){try{return JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null')}catch{return null}}
-function saveSession(s){if(s)sessionStorage.setItem(SESSION_KEY,JSON.stringify(s));else sessionStorage.removeItem(SESSION_KEY)}
+function loadSession(){try{let raw=sessionStorage.getItem(SESSION_KEY);if(!raw&&sessionStorage.getItem(LEGACY_SESSION_KEY)){raw=sessionStorage.getItem(LEGACY_SESSION_KEY);sessionStorage.setItem(SESSION_KEY,raw);sessionStorage.removeItem(LEGACY_SESSION_KEY)}return JSON.parse(raw||'null')}catch{return null}}
+function saveSession(s){if(s)sessionStorage.setItem(SESSION_KEY,JSON.stringify(s));else{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(LEGACY_SESSION_KEY)}}
 function roleFromSession(s){const claims=parseJwt(s?.access_token||'');const email=String(s?.user?.email||claims.email||'').toLowerCase();return email==='mbarek@art.com'&&s?.user?.app_metadata?.role==='admin'?'admin':''}
 async function refreshSession(s){
   if(!s?.refresh_token)return null;
@@ -61,7 +61,7 @@ function subscribeAdminRealtime({tables=[],onChange=()=>{},onStatus=()=>{}}={}){
   const wanted=[...new Set(tables.filter(Boolean))];
   let socket=null,heartbeat=null,reconnectTimer=null,tokenTimer=null;
   let intentionalClose=false,retry=0,ref=0,joinRef=null,lastToken='';
-  const topic=`realtime:mbart-admin-${uuid().slice(0,8)}`;
+  const topic=`realtime:timarts-admin-${uuid().slice(0,8)}`;
   const backoff=[1000,2000,5000,10000];
   const wsUrl=URL.replace(/^http/i,'ws')+`/realtime/v1/websocket?apikey=${encodeURIComponent(KEY)}&vsn=1.0.0`;
   const emitStatus=(state,detail='')=>{try{onStatus(state,detail)}catch{}};
